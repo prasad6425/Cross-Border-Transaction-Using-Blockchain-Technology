@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>User Dashboard</h2>
+        <table>
+            <tr><td><strong>Name:</strong></td><td>{{ user[1] }}</td></tr>
+            <tr><td><strong>Country:</strong></td><td>{{ user[3] }}</td></tr>
+            <tr><td><strong>Govt ID:</strong></td><td>{{ user[2] }}</td></tr>
+            <tr><td><strong>Deposited Amount:</strong></td><td>{{ user[5] }} {{ user[4] }}</td></tr>
+            <tr><td><strong>USDT Equivalent:</strong></td><td>{{ user[6] }} USDT</td></tr>
+        </table>
+        <a href="/">Back</a>
+    </div>
+</body>
+</html>

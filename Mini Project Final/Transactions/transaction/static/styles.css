@@ -1,0 +1,267 @@
+/* General Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: linear-gradient(to right, #141e30, #243b55);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    flex-direction: column;
+}
+
+/* Main Container */
+.container {
+    width: 40%;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(10px);
+    text-align: center;
+}
+
+/* Headings */
+h2, h3 {
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+/* Form Styling */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    outline: none;
+    text-align: center;
+}
+
+/* Buttons */
+button {
+    padding: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* Primary Button */
+button[type="submit"] {
+    background: linear-gradient(45deg, #00b4db, #0083b0);
+    color: white;
+}
+
+button[type="submit"]:hover {
+    background: linear-gradient(45deg, #0083b0, #00b4db);
+    transform: scale(1.05);
+}
+
+/* Reset Button */
+button[type="reset"] {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+button[type="reset"]:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* Flash Messages */
+.flash {
+    padding: 10px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    border-radius: 5px;
+}
+
+.success { background: rgba(0, 255, 0, 0.3); }
+.danger { background: rgba(255, 0, 0, 0.3); }
+
+/* Dashboard Section */
+.dashboard-container {
+    margin-top: 30px;
+    padding: 20px;
+    border-top: 2px solid rgba(255, 255, 255, 0.3);
+    text-align: center;
+}
+
+.dashboard-container h3 {
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+/* Dashboard Form */
+.dashboard-form {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.dashboard-form input {
+    width: 250px;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    text-align: center;
+}
+
+/* Dashboard Search Button */
+.dashboard-form button {
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    background: linear-gradient(45deg, #ff6a00, #ee0979);
+    color: white;
+    transition: 0.3s;
+}
+
+.dashboard-form button:hover {
+    background: linear-gradient(45deg, #ee0979, #ff6a00);
+    transform: scale(1.05);
+}
+
+/* Dashboard Data Table */
+.dashboard-data {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+table {
+    width: 80%;
+    border-collapse: collapse;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+th {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Back Button */
+.back-button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    background: linear-gradient(45deg, #ff414d, #ff8189);
+    color: white;
+    transition: 0.3s;
+}
+
+.back-button:hover {
+    background: linear-gradient(45deg, #ff8189, #ff414d);
+    transform: scale(1.05);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        width: 90%;
+    }
+    .dashboard-form {
+        flex-direction: column;
+    }
+    .dashboard-form input {
+        width: 100%;
+    }
+    table {
+        width: 100%;
+    }
+}
+
+
+/* Deposit Form Section */
+.deposit-container {
+    margin-top: 30px;
+    padding: 20px;
+    border-top: 2px solid rgba(255, 255, 255, 0.3);
+    text-align: center;
+}
+
+.deposit-container h3 {
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+/* Deposit Form */
+.deposit-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+}
+
+.deposit-form input,
+.deposit-form select {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    outline: none;
+    text-align: center;
+}
+
+/* Deposit Button */
+.deposit-form button {
+    padding: 12px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    background: linear-gradient(45deg, #4caf50, #2e7d32);
+    color: white;
+    transition: 0.3s;
+}
+
+.deposit-form button:hover {
+    background: linear-gradient(45deg, #2e7d32, #4caf50);
+    transform: scale(1.05);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .deposit-container {
+        width: 100%;
+    }
+}

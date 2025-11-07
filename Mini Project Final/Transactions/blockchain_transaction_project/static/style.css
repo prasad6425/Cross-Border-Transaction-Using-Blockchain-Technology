@@ -1,0 +1,255 @@
+/* Modern color palette and variables */
+:root {
+    --primary-color: #6c5ce7;
+    --secondary-color: #a8a4ff;
+    --background-color: #f8f9fd;
+    --card-background: #ffffff;
+    --text-primary: #2d3436;
+    --text-secondary: #636e72;
+    --success-color: #00b894;
+    --error-color: #d63031;
+    --shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+    --border-radius: 12px;
+}
+
+/* Base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--background-color);
+    color: var(--text-primary);
+    line-height: 1.6;
+    padding: 2rem;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem;
+    background: var(--card-background);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+}
+
+/* Typography */
+h1, h2 {
+    display: block;
+    width: 100%;
+    margin: 1.5rem 0;
+}
+
+h1 {
+    color: var(--primary-color);
+    font-size: 2.5rem;
+    text-align: center;
+    font-weight: 700;
+}
+
+h2 {
+    color: var(--text-primary);
+    font-size: 1.8rem;
+    font-weight: 600;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--primary-color);
+}
+
+/* Transaction History Section */
+#transactions {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: var(--card-background);
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+#transactions h2 {
+    display: block;
+    margin-bottom: 1.5rem;
+    color: var(--text-primary);
+    font-size: 1.8rem;
+    font-weight: 600;
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 0.5rem;
+}
+
+/* Rest of your existing styles... */
+/* Buttons */
+button {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    width: 100%;
+    margin: 1rem 0;
+    font-weight: 500;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(108, 92, 231, 0.4);
+    background: var(--secondary-color);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* Forms */
+form {
+    background: var(--background-color);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    margin: 1.5rem 0;
+    transition: all 0.3s ease;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: 2px solid #eee;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+/* Individual Transaction Items */
+.transaction-item {
+    background: var(--background-color);
+    border-radius: var(--border-radius);
+    padding: 1rem;
+    margin-bottom: 1rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 1rem;
+    align-items: center;
+    transition: transform 0.2s ease;
+}
+
+.transaction-item:hover {
+    transform: translateX(5px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.transaction-address {
+    font-family: monospace;
+    color: var(--text-secondary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.transaction-amount {
+    font-weight: 600;
+    color: var(--text-primary);
+    text-align: right;
+}
+
+.transaction-status {
+    padding: 4px 8px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.status-pending {
+    background: #ffeaa7;
+    color: #b7791f;
+}
+
+.status-completed {
+    background: #c4e6c3;
+    color: #276749;
+}
+
+.status-failed {
+    background: #fed7d7;
+    color: #c53030;
+}
+
+/* Empty state */
+.no-transactions {
+    text-align: center;
+    padding: 2rem;
+    color: var(--text-secondary);
+    font-style: italic;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding: 1rem;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    button {
+        padding: 10px 20px;
+    }
+
+    .transaction-item {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+    }
+    
+    .transaction-address {
+        font-size: 0.9rem;
+    }
+    
+    .transaction-amount {
+        text-align: left;
+    }
+}
+
+/* Animation for form visibility */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+form[style*="display: block"] {
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* Success/Error states */
+.success {
+    color: var(--success-color);
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: var(--border-radius);
+    background: rgba(0, 184, 148, 0.1);
+}
+
+.error {
+    color: var(--error-color);
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: var(--border-radius);
+    background: rgba(214, 48, 49, 0.1);
+}

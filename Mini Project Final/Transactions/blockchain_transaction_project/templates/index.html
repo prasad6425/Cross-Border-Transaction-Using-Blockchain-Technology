@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Blockchain Wallet</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/web3@1.5.2/dist/web3.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Simple Blockchain Wallet</h1>
+        <button id="connectWallet">Connect MetaMask Wallet</button>
+        
+        <!-- ETH Transfer Form -->
+        <form id="transactionForm" style="display: none;">
+            <h2>Send ETH</h2>
+            <input type="text" id="receiverAddress" placeholder="Receiver Address" required>
+            <input type="number" id="amount" step="0.0001" placeholder="Amount (ETH)" required>
+            <button type="button" id="sendTransaction">Send ETH</button>
+        </form>
+
+        <!-- USDT Transfer Form -->
+        <form id="usdtForm" style="display: none;">
+            <h2>Send USDT</h2>
+            <input type="text" id="usdtReceiverAddress" placeholder="Receiver Address" required>
+            <input type="number" id="usdtAmount" step="0.01" placeholder="Amount (USDT)" required>
+            <button type="button" id="sendUSDT">Send USDT</button>
+        </form>
+
+        <!-- Button for Fiat Currency Transfer -->
+        <button id="transferFiat">Transfer Fiat Currency</button>
+
+        <div id="transactions">
+            <h2>Transaction History</h2>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
